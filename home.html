@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>My Digital Planner</title>
+        <style>
+            .img-placeholder {
+                width: 80px;
+                height: auto;
+                border-radius: 50%;
+                margin-top: 20px;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+                display: block;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            body{
+                font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+                margin:0;
+                padding:0;
+                background-color: rgb(212, 254, 251);
+            }
+
+            .header{
+                background:linear-gradient(to right, hsl(34, 85%, 77%), #a13681 );
+                padding:20px 20px 60px 20px;
+                position:relative;
+                text-align: center;
+                color:blue;
+            }
+
+            .header h1{
+                margin:0;
+                font-size:2em;
+                font-weight: 600;
+            }
+
+            .cards {
+                position:absolute;
+                top:20px;
+                right: 20px;
+                display:flex;
+                gap:12px;
+            }
+
+            .card{
+                padding:10px 18px;
+                border-radius:8px;
+                font-size:1rem;
+                font-weight:600;
+                text-decoration: none;
+                transition:transform 0.3s, box-shadow 0.3s;
+            }
+
+            .card:hover{
+                transform: translateY(-2px);
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            }
+
+            .quiz{
+                background:linear-gradient(135deg, #ADD8E6, #000080);
+                color:rgb(255, 234, 0);
+            }
+
+            .feedback{
+                background:linear-gradient(135deg, #d6ffb1, #01521d);
+                color:rgb(56, 3, 92);
+            }
+
+            .timetable-container{
+                width: 95%;
+                margin: 30px auto;
+                text-align: center;
+            }
+
+            .timetable-table{
+                width: 100%;
+                border-collapse: collapse;
+                box-shadow: 0 0 10px rgba(0, 0, 0, 0.244);
+                background:beige;
+            }
+
+            .timetable-table th,
+            .timetable-table td{
+                border: 5px solid blue;
+                padding: 12px;
+                vertical-align: middle;
+            }
+
+            .timetable-table th{
+                background-color: rgb(1, 54, 36);
+                color:whitesmoke;
+                font-size:1.1rem;
+            }
+
+            .timetable-table td {
+                font-size: 1rem;
+                background-color: #ee01da;
+            }
+
+            .timetable-table a {
+                text-decoration: none;
+                font-weight: bold;
+                color: #011934;
+            }
+
+            .button-container {
+                margin: 20px;
+            }
+
+            button {
+                padding: 10px 20px;
+                margin: 0 10px;
+                font-size: 1rem;
+                cursor: pointer;
+                border: none;
+                border-radius: 4px;
+                background: #07175b;
+                color: #fff;
+                transition: background 0.2s;
+            }
+            button:hover {
+                background: #012f33;
+            }
+            select {
+                width: 100%;
+                padding: 6px;
+                font-size: 1rem;
+                border: 2px dashed #300202;
+                background: #fff;
+                border-radius: 10px;
+            }
+
+        </style>
+    </head>
+    <body>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRw6VpDoi-j1i7kLLHyjoN_iSg3y6qP4bCgmeIO_9-b4CY9cOu7nJMl2UqB&s=10" alt="Cartoon Boy" class="img-placeholder">
+
+        <div class="header">
+            <h1 id="welcome">Welcome, Grade 5 Student!</h1>
+            <div class="cards">
+                <a href="quiz.html" class="card quiz">Quiz</a>
+                <a href="feedback.html" class="card feedback">Feedback</a>
+            </div>
+        </div>
+        <script>
+            (function() {
+                const nameKey = 'studentName';
+                const studentName = localStorage.getItem(nameKey);
+
+                if (studentName) {
+                    const welcomeEl = document.getElementById('welcome');
+                    welcomeEl.textContent = `Welcome, ${studentName}!`;
+                }
+            })();
+        </script>
+
+        <div class="timetable-container">
+            <h2>Grade 6 Weekly PLanner</h2>
+            <div class="button-container">
+                <button onclick="enableEdit()">Edit</button>
+                <button onclick="saveChanges()">Save</button>
+            </div>
+            <table class="timetable-table" id="timetable">
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Monday</th>
+                        <th>Tuesday</th>
+                        <th>Wedesday</th>
+                        <th>Thursday</th>
+                        <th>Friday</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>10:00 - 11:00 AM</td>
+                        <td><a href="math.html">98thPercentile Math</a></td>
+                        <td><a href="science.html">98thPercentile Science</a></td>
+                        <td><a href="english.html">98thPercentile English</a></td>
+                        <td><a href="math.html">98thPercentile Math</a></td>
+                        <td><a href="science.html">98thPercentile Science</a></td>
+                    </tr>
+                    <tr>
+                        <td>11:00 - 12:00 PM</td>
+                        <td><a href="english.html">98thPercentile English</a></td>
+                        <td>Group Reading</td>
+                        <td><a href="math.html">98thPercentile Math</a></td>
+                        <td>Story Time</td>
+                        <td><a href="english.html">98thPercentile English</a></td>
+                    </tr>
+                    <tr>
+                        <td>12:00 - 1:00 PM</td>
+                        <td colspan="5">Lunch Break 🍱</td>
+                    </tr>
+                    <tr>
+                        <td>1:00 - 2:00 PM</td>
+                        <td>Games</td>
+                        <td><a href="science.html">98thPercentile Science</a></td>
+                        <td>Music</td>
+                        <td>Art & Craft</td>
+                        <td>Reading Time</td>
+                    </tr>
+                    <tr>
+                        <td>03:00 - 04:00 PM</td>
+                        <td><a href="math.html">98thPercentile Math</a></td>
+                        <td><a href="science.html">98thPercentile Science</a></td>
+                        <td>Music</td>
+                        <td>Art & Craft</td>
+                        <td><a href="math.html">98thPercentile Math</a></td>
+                    </tr>
+                    <tr>
+                        <td>04:00 - 05:00 PM</td>
+                        <td>Music</td>
+                        <td>Art & Craft</td>
+                        <td><a href="math.html">98thPercentile Math</a></td>
+                        <td><a href="science.html">98thPercentile Science</a></td>
+                        <td>Art & Craft</td>
+                    </tr>
+                    <tr>
+                        <td>05:00 - 06:00 PM</td>
+                        <td><a href="english.html">98thPercentile English</a></td>
+                        <td><a href="math.html">98thPercentile Math</a></td>
+                        <td>Music</td>
+                        <td>Art & Craft</td>
+                        <td><a href="english.html">98thPercentile English</a></td>
+                    </tr>
+                </tbody>
+                </table>
+                </div>
+
+                <script>
+                    // For table linking with dictionary
+                    const subjects = [
+                        { name: "98thPercentile Math", link: "math.html"},
+                        { name: "98thPercentile Science", link: "science.html"},
+                        { name: "98thPercentile English", link: "english.html"},
+                        { name: "Anime", link: ""},
+                        { name: "Reading", link: "" },
+                        { name: "Leisure", link: "" },
+                        { name: "Play Outside", link: "" },
+                        { name: "Drawing", link: "" },
+                        { name: "Group Reading", link: "" },
+                        { name: "Story Time", link: "" },
+                        { name: "Games", link: "" },
+                        { name: "Music", link: "" },
+                        { name: "Art & Craft", link: "" },
+                        { name: "Reading Time", link: "" },
+                    ];
+                    const scheduleKey = 'timetableSchedule';
+                    const timetable = document.getElementById('timetable');
+
+                    function enableEdit() {
+                        for (const row of timetable.tBodies[0].rows) {
+                            for (let c = 1; c < row.cells.length; c++) {
+                                const cell = row.cells[c];
+                                if (cell.colSpan > 1 || cell.querySelector('select')) continue;
+
+                                const text = cell.textContent.trim();
+                                const select = document.createElement('select');
+                                subjects.forEach(subject => {
+                                    const option = document.createElement('option');
+                                    option.value = subject.name;
+                                    option.textContent = subject.name;
+                                    option.selected = subject.name === text;
+                                    select.appendChild(option);
+                                });
+                                cell.replaceChildren(select);
+                            }
+                        }
+                    }
+
+                    function saveChanges() {
+                        const schedule = Array.from(timetable.tBodies[0].rows, row =>
+                            Array.from(row.cells)
+                                .filter(cell => cell.colSpan === 1 && cell.cellIndex > 0)
+                                .map(cell => {
+                                    const select = cell.querySelector('select');
+                                    return select ? select.value : cell.textContent.trim();
+                                })
+                        );
+
+                        try {
+                            localStorage.setItem(scheduleKey, JSON.stringify(schedule));
+                        } catch (error) {
+                            console.error('Unable to save the timetable.', error);
+                            alert('Your timetable could not be saved. Please try again.');
+                            return;
+                        }
+
+                        applySchedule(schedule);
+                    }
+
+                    function applySchedule(schedule) {
+                        const rows = timetable.tBodies[0].rows;
+                        schedule.forEach((activities, rowIndex) => {
+                            const row = rows[rowIndex];
+                            if (!row || !Array.isArray(activities)) return;
+
+                            let activityIndex = 0;
+                            for (let c = 1; c < row.cells.length; c++) {
+                                const cell = row.cells[c];
+                                if (cell.colSpan > 1) continue;
+
+                                const activity = activities[activityIndex++];
+                                if (typeof activity !== 'string') continue;
+
+                                const subject = subjects.find(item => item.name === activity);
+                                if (subject && subject.link) {
+                                    const link = document.createElement('a');
+                                    link.href = subject.link;
+                                    link.textContent = subject.name;
+                                    cell.replaceChildren(link);
+                                } else {
+                                    cell.textContent = activity;
+                                }
+                            }
+                        });
+                    }
+
+                    const savedSchedule = localStorage.getItem(scheduleKey);
+                    if (savedSchedule) {
+                        try {
+                            applySchedule(JSON.parse(savedSchedule));
+                        } catch (error) {
+                            console.error('Unable to load the saved timetable.', error);
+                        }
+                    }
+                </script>
+    </body>
+                
+</html>

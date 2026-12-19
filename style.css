@@ -1,0 +1,18 @@
+body {
+    font-family:monospace;
+    margin:0;
+    text-align: center;
+}
+
+.header{
+    padding:20px;
+    color:rgb(0, 255, 187);
+}
+
+form input,
+form button {
+    padding: 10px;
+    margin-top: 10px;
+    border-radius:5px;
+    border:none;
+}
